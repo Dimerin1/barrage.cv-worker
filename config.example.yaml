@@ -1,0 +1,121 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# easyapply-worker — config.example.yaml
+# Copy this to "config.yaml" and fill it in. This file holds WHO is applying and
+# WHAT they're searching for. (Machine/LLM settings go in .env.)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Any stable string. Used to namespace your local application history (dedupe).
+user_id: "me"
+
+# ─── Your profile ───────────────────────────────────────────────────────────
+# Used to answer application form questions. Only `email` is strictly required,
+# but the more you fill in, the better the AI answers.
+profile:
+  name: "Jane Doe"
+  email: "jane@example.com"
+  phone: "+48 600 000 000"
+  location: "Warsaw, Poland"
+  country: "Poland"                      # REQUIRED for LinkedIn (browser locale/region)
+  linkedin_url: "https://www.linkedin.com/in/jane"
+  website_url: ""
+  linkedin_headline: "Backend Engineer"
+  years_experience: 5
+  notice_period: "1 month"
+
+  desired_salary: 180000                 # yearly (the AI converts to monthly/hourly as needed)
+  salary_min: 150000                     # yearly floor
+  salary_currency: "PLN"
+
+  # AI relevance strictness: 1 = relaxed, 2 = balanced, 3 = strict
+  confidence_level: 2
+
+  # Work-authorization answers (kept honest; defaults assume non-US)
+  requires_sponsorship: "No"
+  requires_visa: "No"
+  us_work_authorization: "No"
+  us_citizenship: "No"
+
+  # Optional demographic questions (leave blank to answer "Prefer not to say")
+  gender: ""
+  disability_status: ""
+  veteran_status: ""
+
+  recent_employer: "Acme Corp"
+
+  # Plain-text resume — used as context when the AI answers free-text questions.
+  resume_text: |
+    Jane Doe — Backend Engineer
+    5 years building Python/Django services...
+    (paste your full plain-text resume here)
+
+  # The actual file uploaded to application forms (absolute path recommended).
+  resume_path: "C:/Users/jane/Documents/cv.pdf"
+
+  # Spoken languages → used for "what's your English level?" questions.
+  spoken_languages:
+    - { language: "English", proficiency: "C1" }
+    - { language: "Polish", proficiency: "Native" }
+
+  # Structured skills inventory — the AI uses these EXACT years for
+  # "how many years of X?" questions (anything not listed = 0 years).
+  skills_json:
+    Python: { years: 5 }
+    Django: { years: 3 }
+    PostgreSQL: { years: 4 }
+
+# ─── Login credentials (plaintext; this file stays local) ───────────────────
+credentials:
+  linkedin:
+    email: "jane@example.com"
+    password: "your-linkedin-password"
+  pracuj:
+    email: "jane@example.com"
+    password: "your-pracuj-password"
+
+# ─── Proxy (optional) ───────────────────────────────────────────────────────
+# Omit entirely (or leave host blank) to connect directly. Recommended for
+# LinkedIn if you run it a lot, to keep your account on a stable IP.
+proxy:
+  host: ""
+  port: 0
+  username: ""
+  password: ""
+
+# ─── Global settings ────────────────────────────────────────────────────────
+settings:
+  daily_limit: 50          # max applications per platform per day
+  max_applications: 25     # default per-run cap (override per-search or with --max)
+
+# ─── Saved searches ─────────────────────────────────────────────────────────
+# Run one with:  python run.py <platform> --search "<name or index>"
+searches:
+
+  # ── LinkedIn ──────────────────────────────────────────────────────────────
+  - name: "Backend Developer (LinkedIn)"
+    platform: linkedin
+    keywords: ["Backend Developer", "Python Developer"]
+    location: "Poland"
+    experience_level: ["MID_SENIOR_LEVEL"]   # INTERNSHIP, ENTRY_LEVEL, ASSOCIATE, MID_SENIOR_LEVEL, DIRECTOR, EXECUTIVE
+    job_type: ["FULL_TIME"]                  # FULL_TIME, PART_TIME, CONTRACT, TEMPORARY, INTERNSHIP
+    remote: ["REMOTE", "HYBRID"]             # REMOTE, HYBRID, ON_SITE
+    date_posted: "Past week"                 # "Past 24 hours", "Past week", "Past month", "Any time"
+    exclude_keywords: ["senior", "lead"]     # skip jobs whose title contains these
+    exclude_companies: []
+    max_experience: -1                       # skip jobs asking for more than N years (-1 = no cap)
+    max_applications: 20
+    tailor_resume: false                     # true = AI-tailor the resume per job (needs weasyprint)
+    resume_path: null                        # null = use profile.resume_path
+
+  # ── Pracuj.pl (Polish job board) ──────────────────────────────────────────
+  - name: "Backend (Pracuj)"
+    platform: pracuj
+    keywords: ["Backend Developer", "Python"]
+    location: "Polska"
+    radius_km: 30
+    work_mode: ["zdalna"]                    # zdalna | hybrydowa | stacjonarna | mobilna
+    contract_type: ["b2b"]                   # o_prace | b2b | zlecenie | o_dzielo | ... (or numeric IDs)
+    experience_level: ["mid"]                # junior | mid | senior | ekspert | kierownik | ...
+    work_schedule: null                      # e.g. full-time codes; null = any
+    quick_apply_only: true                   # only "Aplikuj szybko" jobs (skip external forms)
+    max_applications: 20
+    resume_path: null

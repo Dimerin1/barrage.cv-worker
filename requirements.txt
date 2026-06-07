@@ -1,0 +1,31 @@
+# easyapply-worker — core dependencies (Python 3.10+; tested on 3.12)
+#
+# After installing these you must also download the browser engines once:
+#   playwright install chromium      # for the LinkedIn worker
+#   python -m camoufox fetch         # for the Pracuj.pl worker (Firefox-based)
+
+# Browsers (pinned to the proven combo)
+playwright==1.58.0
+camoufox==0.4.11
+browserforge==1.2.4
+
+# LLM client + HTTP
+openai>=1.50
+httpx>=0.27
+
+# Config / parsing / matching / templating / crypto
+pydantic>=2.9
+pydantic-settings>=2.5
+python-dotenv>=1.0
+PyYAML>=6.0
+rapidfuzz>=3.10
+Jinja2>=3.1
+cryptography>=43
+
+# ── Optional features (install only if you need them) ───────────────────────
+# LinkedIn resume tailoring (search `tailor_resume: true`). On Windows weasyprint
+# needs GTK runtime libraries — skip unless you actually use tailoring.
+#   weasyprint>=61
+#   pydyf>=0.10
+# Profile-photo extraction from PDF resumes:
+#   pymupdf>=1.24

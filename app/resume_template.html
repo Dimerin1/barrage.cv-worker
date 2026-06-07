@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ name }} — Resume</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Calibri', 'Segoe UI', 'Arial', sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: #2b2b2b;
+      background: white;
+      max-width: 8.5in;
+    }
+
+    /* ═══════════════════════════════════════════
+       HEADER — The Hero. Name is undeniable.
+       Contact is secondary, quietly accessible.
+       ═══════════════════════════════════════════ */
+    .header-banner {
+      background: #1b3a5c;
+      padding: 22px 44px 18px 44px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-photo {
+      flex-shrink: 0;
+    }
+
+    .header-photo img {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .header-name {
+      font-size: 26pt;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      line-height: 1.05;
+    }
+
+    .header-contact {
+      font-size: 9pt;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.8;
+    }
+
+    .header-contact a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+    }
+
+    .contact-sep {
+      margin: 0 7px;
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 300;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTENT — Generous horizontal padding.
+       Padding baked in, not relying on PDF margins.
+       ═══════════════════════════════════════════ */
+    .content {
+      padding: 14px 44px 20px 44px;
+    }
+
+    /* ─── Sections ──────────────────────────── */
+    .section {
+      margin-bottom: 12px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1b3a5c;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      border-bottom: 1.5px solid #cdd5de;
+    }
+
+    /* ─── Summary ───────────────────────────── 
+       Secondary to experience. Compact, punchy.
+       ──────────────────────────────────────── */
+    .summary {
+      font-size: 9.5pt;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* ─── Experience ────────────────────────── 
+       THE HERO of the resume body.
+       Job titles stand out, bullets are readable.
+       ──────────────────────────────────────── */
+    .job {
+      margin-bottom: 13px;
+    }
+
+    .job:last-child {
+      margin-bottom: 2px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0;
+    }
+
+    .job-title {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1b3a5c;
+    }
+
+    .job-dates {
+      font-size: 9pt;
+      color: #666;
+      white-space: nowrap;
+      font-style: italic;
+    }
+
+    .job-company {
+      font-size: 9.5pt;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .job-bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .job-bullets li {
+      font-size: 9.5pt;
+      line-height: 1.5;
+      margin-bottom: 3px;
+      position: relative;
+      padding-left: 14px;
+      color: #2b2b2b;
+    }
+
+    .job-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 1px;
+      color: #1b3a5c;
+      font-weight: 700;
+      font-size: 11pt;
+      line-height: 1.3;
+    }
+
+    /* ─── Skills ──────────────────────────────
+       Supporting role. Dense but organized.
+       ──────────────────────────────────────── */
+    .skill-category {
+      font-size: 9.5pt;
+      line-height: 1.6;
+      margin-bottom: 1px;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: #1b3a5c;
+    }
+
+    .skill-items {
+      color: #333;
+    }
+
+    /* ─── Education ─────────────────────────── */
+    .edu-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .edu-degree {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #1b3a5c;
+    }
+
+    .edu-school {
+      font-size: 9.5pt;
+      color: #555;
+      font-style: italic;
+    }
+
+    .edu-year {
+      font-size: 9pt;
+      color: #666;
+      font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════
+       DENSITY MODES — adapt spacing to content
+       compact: 4+ roles or 14+ bullets (fit on 1 page)
+       normal:  2-3 roles (default spacing)
+       spacious: 1 role (generous spacing)
+       ═══════════════════════════════════════════ */
+    .compact .header-banner {
+      padding: 18px 40px 14px 40px;
+    }
+
+    .compact .header-name {
+      font-size: 22pt;
+    }
+
+    .compact .header-photo img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .compact .header-contact {
+      font-size: 8.5pt;
+      line-height: 1.6;
+    }
+
+    .compact .content {
+      padding: 10px 40px 16px 40px;
+    }
+
+    .compact .section {
+      margin-bottom: 8px;
+    }
+
+    .compact .section-title {
+      font-size: 9pt;
+      margin-bottom: 4px;
+      padding-bottom: 3px;
+      letter-spacing: 1.5px;
+    }
+
+    .compact .summary {
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .compact .job {
+      margin-bottom: 6px;
+    }
+
+    .compact .job-title {
+      font-size: 10pt;
+    }
+
+    .compact .job-dates {
+      font-size: 8pt;
+    }
+
+    .compact .job-company {
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+    }
+
+    .compact .job-bullets li {
+      font-size: 8.5pt;
+      line-height: 1.35;
+      margin-bottom: 1px;
+      padding-left: 12px;
+    }
+
+    .compact .job-bullets li::before {
+      font-size: 9pt;
+    }
+
+    .compact .skill-category {
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }
+
+    .compact .edu-degree {
+      font-size: 9pt;
+    }
+
+    .compact .edu-school {
+      font-size: 8.5pt;
+    }
+
+    .compact .edu-year {
+      font-size: 8pt;
+    }
+
+    .spacious .content {
+      padding: 22px 44px 28px 44px;
+    }
+
+    .spacious .section {
+      margin-bottom: 20px;
+    }
+
+    .spacious .job {
+      margin-bottom: 16px;
+    }
+
+    .spacious .summary {
+      font-size: 10pt;
+      line-height: 1.65;
+    }
+
+    /* ─── Print ─────────────────────────────── */
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body class="{{ density_class }}">
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    {% if photo_data_uri %}
+    <div class="header-photo">
+      <img src="{{ photo_data_uri }}" alt="">
+    </div>
+    {% endif %}
+    <div class="header-info">
+      <div class="header-name">{{ name }}</div>
+      <div class="header-contact">
+        {% if email %}{{ email }}{% endif %}{% if phone %}<span class="contact-sep">|</span>{{ phone }}{% endif %}{% if
+        location %}<span class="contact-sep">|</span>{{ location }}{% endif %}
+        {% if linkedin_url %}<br><a href="{{ linkedin_url }}">{{ linkedin_url }}</a>{% endif %}{% if website_url %}<span
+          class="contact-sep">|</span><a href="{{ website_url }}">{{ website_url }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    {% if summary %}
+    <div class="section">
+      <div class="section-title">Professional Summary</div>
+      <div class="summary">{{ summary }}</div>
+    </div>
+    {% endif %}
+
+    {% if experience %}
+    <div class="section">
+      <div class="section-title">Professional Experience</div>
+      {% for job in experience %}
+      <div class="job">
+        <div class="job-header">
+          <span class="job-title">{{ job.title }}</span>
+          <span class="job-dates">{{ job.dates }}</span>
+        </div>
+        <div class="job-company">{{ job.company }}</div>
+        {% if job.bullets %}
+        <ul class="job-bullets">
+          {% for bullet in job.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if skills %}
+    <div class="section">
+      <div class="section-title">Technical Skills</div>
+      {% for category, items in skills.items() %}
+      <div class="skill-category">
+        <span class="skill-label">{{ category }}:</span>
+        <span class="skill-items">{{ items | join(", ") }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if education %}
+    <div class="section">
+      <div class="section-title">Education</div>
+      {% for edu in education %}
+      <div class="edu-entry">
+        <div>
+          <span class="edu-degree">{{ edu.degree }}</span>
+          {% if edu.school %}<span class="edu-school"> — {{ edu.school }}</span>{% endif %}
+        </div>
+        {% if edu.year %}<span class="edu-year">{{ edu.year }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </div>
+
+</body>
+
+</html>

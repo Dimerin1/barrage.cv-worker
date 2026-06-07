@@ -1,0 +1,30 @@
+# Secrets & local state — NEVER commit these
+config.yaml
+.env
+.easyapply/
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+
+# Browser/runtime scratch
+screenshots/
+debug_screenshots/
+*.log
+
+# Local staging / scratch (not part of the project)
+_reference/
+_smoke.py
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
