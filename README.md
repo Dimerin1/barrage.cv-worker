@@ -1,4 +1,4 @@
-# easyapply-worker
+# barrage.cv-worker
 
 A standalone command-line job-application bot for **LinkedIn** (Easy Apply) and
 **Pracuj.pl**. It searches for jobs matching your filters, fills out the
@@ -54,8 +54,8 @@ SQLite history, and the LLM endpoint became fully configurable.
 ## Install
 
 ```bash
-git clone https://github.com/Dimerin1/easyapply-worker.git
-cd easyapply-worker
+git clone https://github.com/Dimerin1/barrage.cv-worker.git
+cd barrage.cv-worker
 
 python -m venv .venv
 # Windows:  .venv\Scripts\activate
